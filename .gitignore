@@ -1,0 +1,7 @@
+# built galleries
+*.html
+!template/gallery.html
+.venv/
+__pycache__/
+.DS_Store
+tests/out/

@@ -1,0 +1,99 @@
+{
+ "name": {
+  "en": "YOUR STUDIO",
+  "es": "TU ESTUDIO"
+ },
+ "language": "en",
+ "initial": "Y",
+ "tagline": {
+  "en": "Your skin, your story",
+  "es": "Tu piel, tu historia"
+ },
+ "caption": {
+  "en": "Tattoo studio",
+  "es": "Estudio de tatuajes"
+ },
+ "description": {
+  "en": "Our tattoo designs in one file that works without the Internet.",
+  "es": "Nuestros diseños de tatuajes en un solo archivo que funciona sin Internet."
+ },
+ "kicker": {
+  "en": "Your next tattoo starts here",
+  "es": "Tu próximo tatuaje empieza aquí"
+ },
+ "heroTitle": {
+  "en": "Your skin.\nYour story.",
+  "es": "Tu piel.\nTu historia."
+ },
+ "heroText": {
+  "en": "Some ideas stay with you.\nFind yours and we'll ink it.",
+  "es": "Hay ideas que se quedan contigo.\nEncuentra la tuya y hagámosla tinta."
+ },
+ "searchHint": {
+  "en": "Moon, lotus, tarot…",
+  "es": "Luna, loto, tarot…"
+ },
+ "benefits": [
+  {
+   "icon": "equipment",
+   "title": {
+    "en": "Clean studio",
+    "es": "Estudio limpio"
+   },
+   "text": {
+    "en": "Single-use needles, every time.",
+    "es": "Agujas de un solo uso, siempre."
+   }
+  },
+  {
+   "icon": "ink",
+   "title": {
+    "en": "Quality inks",
+    "es": "Tintas de calidad"
+   },
+   "text": {
+    "en": "Detail starts with good ink.",
+    "es": "El detalle empieza con una buena tinta."
+   }
+  },
+  {
+   "icon": "price",
+   "title": {
+    "en": "Fair prices",
+    "es": "Precios justos"
+   },
+   "text": {
+    "en": "Your next piece, within reach.",
+    "es": "Tu próxima pieza, a tu alcance."
+   }
+  }
+ ],
+ "studioTitle": {
+  "en": "From an idea to something truly yours.",
+  "es": "De una idea a algo muy tuyo."
+ },
+ "studioText": {
+  "en": "Show us your favorites. We'll shape your idea into a piece that speaks for you.",
+  "es": "Enséñanos tus favoritos. Damos forma a tu idea para crear una pieza que hable de ti."
+ },
+ "idPrefix": "D-",
+ "filePrefix": {
+  "en": "YOUR-STUDIO",
+  "es": "TU-ESTUDIO"
+ },
+ "storageKey": "your-studio",
+ "footerNote": "",
+ "inspirationDisclaimer": true,
+ "colors": {
+  "ink": "#162e3b",
+  "accent": "#28536a",
+  "paper": "#f4f5f2",
+  "alert": "#963e52"
+ },
+ "hero": [
+  "6 Tarot/18-the-moon.jpg",
+  "3 Floral/lotus-2.png",
+  "1 Celestial/crescent-2.png"
+ ],
+ "featured": []
+}
