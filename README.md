@@ -136,7 +136,7 @@ you were are kept only in that browser on that device.
 ## License
 
 The code and the template are under the [MIT license](LICENSE). The example designs keep their own licenses
-(above), and the font is under the SIL Open Font License 1.1 (`template/fonts/OFL.txt`). Your own designs stay
+(above), and the font is under the SIL Open Font License 1.1 (`template/fonts/OFL.txt`); see [NOTICE.md](NOTICE.md). Your own designs stay
 yours: building a gallery with this template does not put them under any license.
 
 Made by [EdgeVenture](https://edgeventure.uk).

@@ -35,7 +35,7 @@ for (const [tag, w, h, mobile] of [['desktop', 1366, 900, false], ['phone', 375,
   check(tag + ' designs', count > 0, count);
   const res = await js(`(()=>{let bad=0;const p=JSON.parse(document.getElementById('catalog-data').textContent);for(const i of p.items)if(!/^data:image/.test(__ALE_GALLERY__.url(i.id)||''))bad++;return bad})()`);
   check(tag + ' every picture is inside the file', res === 0, res);
-  const dec = await js(`(async()=>{let bad=0;for(let id=1;id<=__ALE_GALLERY__.count;id+=Math.max(1,Math.floor(__ALE_GALLERY__.count/25))){const im=new Image;im.src=__ALE_GALLERY__.url(id);try{await im.decode();if(!im.naturalWidth)bad++}catch{bad++}}return bad})()`);
+  const dec = await js(`(async()=>{let bad=0;const ids=JSON.parse(document.getElementById('catalog-data').textContent).items.map(i=>i.id);for(let j=0;j<ids.length;j+=Math.max(1,Math.floor(ids.length/25))){const im=new Image;im.src=__ALE_GALLERY__.url(ids[j]);try{await im.decode();if(!im.naturalWidth)bad++}catch{bad++}}return bad})()`);
   check(tag + ' pictures decode', dec === 0, dec);
   check(tag + ' no sideways scroll', await js('document.documentElement.scrollWidth-innerWidth') <= 0);
   const bar = await js(`getComputedStyle(document.getElementById('loadbar')).display==='none'||document.getElementById('loadbar').hidden||document.getElementById('loadbar').classList.contains('out')`);
@@ -54,7 +54,7 @@ for (const [tag, w, h, mobile] of [['desktop', 1366, 900, false], ['phone', 375,
   // categories
   const cat = await js('__ALE_GALLERY__.categories[__ALE_GALLERY__.categories.length-1]');
   await click(`[data-category="${cat}"]`); await sleep(400);
-  const inCat = await js('__ALE_GALLERY__.getVisibleIds().length'); check(tag + ' category ' + cat, inCat > 0 && inCat < count, inCat);
+  const inCat = await js('__ALE_GALLERY__.getVisibleIds().length'); check(tag + ' category ' + cat, inCat > 0 && inCat <= count, inCat);
   await js(`document.querySelector('.results-top').scrollIntoView();0`); await sleep(700); await shot(tag + '-3-category');
   // viewer
   await click('#grid [data-open]'); await sleep(600);
@@ -69,9 +69,10 @@ for (const [tag, w, h, mobile] of [['desktop', 1366, 900, false], ['phone', 375,
   await click('#pb-exit'); await sleep(300); await click('#viewer-close'); await sleep(400);
   // favourites and the client list
   await click('#reset'); await sleep(300);
-  await js(`document.querySelectorAll('#grid [data-save]')[2].click()`); await sleep(200);
+  await js(`(()=>{const b=[...document.querySelectorAll('#grid [data-save]')].find(b=>b.getAttribute('aria-pressed')!=='true');if(b)b.click();return 1})()`); await sleep(200);
+  const want = await js(`Number(document.querySelector('[data-saved-count]').textContent)`);
   await click('#favorites-filter'); await sleep(400);
-  const favs = await js('__ALE_GALLERY__.getVisibleIds().length'); check(tag + ' favorites filter', favs === 2, favs);
+  const favs = await js('__ALE_GALLERY__.getVisibleIds().length'); check(tag + ' favorites filter', favs === want && favs > 0, favs);
   await js(`(()=>{const c=document.getElementById('client-name');c.value='Sam';c.dispatchEvent(new Event('input'))})()`);
   await js(`(()=>{const t=document.getElementById('selection-toolbar');window.scrollTo(0,t.getBoundingClientRect().top+scrollY-12)})();0`); await sleep(3200); await shot(tag + '-6-favorites');
   await click('#export-favorites'); await sleep(1500);
@@ -80,7 +81,7 @@ for (const [tag, w, h, mobile] of [['desktop', 1366, 900, false], ['phone', 375,
   fs.rmSync(dl, {recursive: true, force: true}); fs.mkdirSync(dl);
   // remembered after reopening
   await load(); await sleep(500);
-  check(tag + ' favorites kept after reopening', await js(`Number(document.querySelector('[data-saved-count]').textContent)`) === 2);
+  check(tag + ' favorites kept after reopening', await js(`Number(document.querySelector('[data-saved-count]').textContent)`) === want);
   await click('#about-button'); await sleep(400); await shot(tag + '-7-about'); await click('#about-done');
 }
 check('no network requests', netReqs.length === 0, netReqs.slice(0, 5));

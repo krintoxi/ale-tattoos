@@ -115,7 +115,7 @@ def scan(shop_dir, lang, loc):
     rows = {r.get('file', '').replace('\\', '/'): r for r in read_csv(shop_dir / 'designs.csv') if r.get('file')}
     cat_rows = {r.get('folder', ''): r for r in read_csv(shop_dir / 'categories.csv') if r.get('folder')}
     ids_path = shop_dir / 'ids.json'
-    ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
+    ids = json.loads(ids_path.read_text(encoding='utf-8')) if ids_path.exists() else {}
     files = sorted(p for p in designs.rglob('*') if p.is_file() and p.suffix.lower() in IMAGE_EXT and not p.name.startswith('.'))
     skipped = sorted(p for p in designs.rglob('*') if p.is_file() and not p.name.startswith('.') and p.suffix.lower() not in IMAGE_EXT)
     for p in skipped:
@@ -147,7 +147,7 @@ def scan(shop_dir, lang, loc):
         if it['sha'] not in ids:
             ids[it['sha']] = nxt; nxt += 1
         it['id'] = int(ids[it['sha']])
-    ids_path.write_text(json.dumps(ids, indent=1) + '\n')
+    ids_path.write_text(json.dumps(ids, indent=1) + '\n', encoding='utf-8')
     items = sorted(by_sha.values(), key=lambda x: x['id'])
     cats, seen = [], set()
     for folder in sorted({it['folder'] for it in items}):
@@ -213,7 +213,7 @@ def build(args):
     metadata = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
     # sources: packs added with add_packs.py
-    sources = json.loads((shop_dir / 'sources.json').read_text()) if (shop_dir / 'sources.json').exists() else []
+    sources = json.loads((shop_dir / 'sources.json').read_text(encoding='utf-8')) if (shop_dir / 'sources.json').exists() else []
     sha_of = {it['rel']: it['sha'] for it in items}
     lis = []
     for s in sources:
@@ -260,7 +260,7 @@ def build(args):
         'quality_note': esc(loc['quality_lite' if args.lite else 'quality_full']),
         'sources_block': sources_block,
         'font': b64((font_dir / 'BarlowCondensed-ExtraBold.ttf').read_bytes()),
-        'font_license': (font_dir / 'OFL.txt').read_text().replace('</', '<\\/'),
+        'font_license': (font_dir / 'OFL.txt').read_text(encoding='utf-8').replace('</', '<\\/'),
         'metadata': metadata, 'image_store': '\n'.join(e[1] for e in el),
     }
     shop_defaults = {'searchHint': loc.get('search_hint_default', ''), 'viewerText': loc.get('viewer_text_default', ''),

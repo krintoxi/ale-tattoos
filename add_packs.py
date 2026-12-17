@@ -78,13 +78,13 @@ def main():
         with path.open('w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(old + new_rows)
     src_path = shop / 'sources.json'
-    sources = json.loads(src_path.read_text()) if src_path.exists() else []
+    sources = json.loads(src_path.read_text(encoding='utf-8')) if src_path.exists() else []
     entry = next((s for s in sources if s.get('name') == a.name), None)
     if not entry:
         entry = dict(name=a.name, url=a.url, license=a.license, files=[]); sources.append(entry)
     entry.update(url=a.url or entry.get('url', ''), license=a.license)
     entry['files'] = sorted(set(entry.get('files', [])) | set(added))
-    src_path.write_text(json.dumps(sources, ensure_ascii=False, indent=1) + '\n')
+    src_path.write_text(json.dumps(sources, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(added)} designs added, {skipped} already there. Recorded in {src_path}.')
 
 

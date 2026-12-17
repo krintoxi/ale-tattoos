@@ -140,7 +140,7 @@ lugar donde te quedaste se guardan solo en ese navegador y en ese dispositivo.
 ## Licencia
 
 El código y la plantilla tienen la [licencia MIT](LICENSE). Los diseños de ejemplo conservan sus propias
-licencias (arriba) y la tipografía tiene la SIL Open Font License 1.1 (`template/fonts/OFL.txt`). Tus diseños
+licencias (arriba) y la tipografía tiene la SIL Open Font License 1.1 (`template/fonts/OFL.txt`); consulta [NOTICE.md](NOTICE.md). Tus diseños
 siguen siendo tuyos: armar una galería con esta plantilla no les pone ninguna licencia.
 
 Hecho por [EdgeVenture](https://edgeventure.uk).
