@@ -65,7 +65,7 @@ for (const [tag, w, h, mobile] of [['desktop', 1366, 900, false], ['phone', 375,
   await click('#viewer-save'); await sleep(250);
   await click('#viewer-fullscreen'); await sleep(500);
   check(tag + ' present mode', await js(`document.getElementById('viewer').classList.contains('present')`));
-  await click('#pb-flip'); await sleep(300); await shot(tag + '-5-present');
+  await click('#pb-flip'); await sleep(3200); await shot(tag + '-5-present');
   await click('#pb-exit'); await sleep(300); await click('#viewer-close'); await sleep(400);
   // favourites and the client list
   await click('#reset'); await sleep(300);
@@ -73,7 +73,7 @@ for (const [tag, w, h, mobile] of [['desktop', 1366, 900, false], ['phone', 375,
   await click('#favorites-filter'); await sleep(400);
   const favs = await js('__ALE_GALLERY__.getVisibleIds().length'); check(tag + ' favorites filter', favs === 2, favs);
   await js(`(()=>{const c=document.getElementById('client-name');c.value='Sam';c.dispatchEvent(new Event('input'))})()`);
-  await js(`document.querySelector('.results-top').scrollIntoView();0`); await sleep(600); await shot(tag + '-6-favorites');
+  await js(`(()=>{const t=document.getElementById('selection-toolbar');window.scrollTo(0,t.getBoundingClientRect().top+scrollY-12)})();0`); await sleep(3200); await shot(tag + '-6-favorites');
   await click('#export-favorites'); await sleep(1500);
   const files = fs.readdirSync(dl).filter(f => f.endsWith('.txt'));
   check(tag + ' client list downloads', files.some(f => /sam/i.test(f)), files);
